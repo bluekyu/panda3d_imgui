@@ -25,6 +25,8 @@
 #pragma once
 
 #include <nodePath.h>
+#include <unordered_map>
+#include <imgui.h>
 
 class Texture;
 class ButtonMap;
@@ -78,6 +80,7 @@ public:
     const LVecBase2& get_dropped_point() const;
 
 private:
+    std::unordered_map<int, ImGuiKey> buttons_map; // Panda3D button, ImGui button
     void setup_font_texture();
     NodePath create_geomnode(const GeomVertexData* vdata);
 
@@ -98,7 +101,7 @@ private:
 
     class WindowProc;
     std::unique_ptr<WindowProc> window_proc_;
-    bool enable_file_drop_ = false;
+    //bool enable_file_drop_ = false;
     std::vector<Filename> dropped_files_;
     LVecBase2 dropped_point_;
 };

@@ -26,8 +26,6 @@
 
 #include <cstring>
 
-#include <imgui.h>
-
 #include <throw_event.h>
 #include <nodePathCollection.h>
 #include <mouseButton.h>
@@ -196,32 +194,56 @@ void Panda3DImGui::setup_font(const char* font_filename, float font_size)
 
 void Panda3DImGui::setup_event()
 {
-    ImGuiIO& io = ImGui::GetIO();
+    //ImGuiIO& io = ImGui::GetIO();
 
     // for button holder although the variable is not used.
-    button_map_ = window_->get_keyboard_map();
-
-    io.KeyMap[ImGuiKey_Tab] = KeyboardButton::tab().get_index();
-    io.KeyMap[ImGuiKey_LeftArrow] = KeyboardButton::left().get_index();
-    io.KeyMap[ImGuiKey_RightArrow] = KeyboardButton::right().get_index();
-    io.KeyMap[ImGuiKey_UpArrow] = KeyboardButton::up().get_index();
-    io.KeyMap[ImGuiKey_DownArrow] = KeyboardButton::down().get_index();
-    io.KeyMap[ImGuiKey_PageUp] = KeyboardButton::page_up().get_index();
-    io.KeyMap[ImGuiKey_PageDown] = KeyboardButton::page_down().get_index();
-    io.KeyMap[ImGuiKey_Home] = KeyboardButton::home().get_index();
-    io.KeyMap[ImGuiKey_End] = KeyboardButton::end().get_index();
-    io.KeyMap[ImGuiKey_Insert] = KeyboardButton::insert().get_index();
-    io.KeyMap[ImGuiKey_Delete] = KeyboardButton::del().get_index();
-    io.KeyMap[ImGuiKey_Backspace] = KeyboardButton::backspace().get_index();
-    io.KeyMap[ImGuiKey_Space] = KeyboardButton::space().get_index();
-    io.KeyMap[ImGuiKey_Enter] = KeyboardButton::enter().get_index();
-    io.KeyMap[ImGuiKey_Escape] = KeyboardButton::escape().get_index();
-    io.KeyMap[ImGuiKey_A] = KeyboardButton::ascii_key('a').get_index();
-    io.KeyMap[ImGuiKey_C] = KeyboardButton::ascii_key('c').get_index();
-    io.KeyMap[ImGuiKey_V] = KeyboardButton::ascii_key('v').get_index();
-    io.KeyMap[ImGuiKey_X] = KeyboardButton::ascii_key('x').get_index();
-    io.KeyMap[ImGuiKey_Y] = KeyboardButton::ascii_key('y').get_index();
-    io.KeyMap[ImGuiKey_Z] = KeyboardButton::ascii_key('z').get_index();
+    // button_map_ = window_->get_keyboard_map();
+	buttons_map ={ {
+		KeyboardButton::space().get_index(), ImGuiKey_Space }, {
+		KeyboardButton::tab().get_index(), ImGuiKey_Tab }, {
+		KeyboardButton::enter().get_index(), ImGuiKey_Enter }, {
+		KeyboardButton::escape().get_index(), ImGuiKey_Escape }, {
+		KeyboardButton::backspace().get_index(), ImGuiKey_Backspace }, {
+		KeyboardButton::del().get_index(), ImGuiKey_Delete }, {
+		KeyboardButton::home().get_index(), ImGuiKey_Home }, {
+		KeyboardButton::end().get_index(), ImGuiKey_End }, {
+		KeyboardButton::insert().get_index(), ImGuiKey_Insert }, {
+		KeyboardButton::page_up().get_index(), ImGuiKey_PageUp }, {
+		KeyboardButton::page_down().get_index(), ImGuiKey_PageDown }, {
+		KeyboardButton::left().get_index(), ImGuiKey_LeftArrow }, {
+		KeyboardButton::right().get_index(), ImGuiKey_RightArrow }, {
+		KeyboardButton::up().get_index(), ImGuiKey_UpArrow }, {
+		KeyboardButton::down().get_index(), ImGuiKey_DownArrow }, {
+		KeyboardButton::f1().get_index(), ImGuiKey_F1 }, {
+		KeyboardButton::f2().get_index(), ImGuiKey_F2 }, {
+		KeyboardButton::f3().get_index(), ImGuiKey_F3 }, {
+		KeyboardButton::f4().get_index(), ImGuiKey_F4 }, {
+		KeyboardButton::f5().get_index(), ImGuiKey_F5 }, {
+		KeyboardButton::f6().get_index(), ImGuiKey_F6 }, {
+		KeyboardButton::f7().get_index(), ImGuiKey_F7 }, {
+		KeyboardButton::f8().get_index(), ImGuiKey_F8 }, {
+		KeyboardButton::f9().get_index(), ImGuiKey_F9 }, {
+		KeyboardButton::f10().get_index(), ImGuiKey_F10 }, {
+		KeyboardButton::f11().get_index(), ImGuiKey_F11 }, {
+		KeyboardButton::f12().get_index(), ImGuiKey_F12 }, {
+		KeyboardButton::ascii_key('\t').get_index(), ImGuiKey_Tab }, {
+		KeyboardButton::ascii_key('\n').get_index(), ImGuiKey_Enter }, {
+		KeyboardButton::ascii_key(',').get_index(), ImGuiKey_Comma }, {
+		KeyboardButton::ascii_key('.').get_index(), ImGuiKey_Period }, {
+		KeyboardButton::ascii_key('/').get_index(), ImGuiKey_Slash }, {
+		KeyboardButton::ascii_key(';').get_index(), ImGuiKey_Semicolon }, {
+		KeyboardButton::ascii_key('=').get_index(), ImGuiKey_Equal }, {
+		KeyboardButton::ascii_key('[').get_index(), ImGuiKey_LeftBracket }, {
+		KeyboardButton::ascii_key(']').get_index(), ImGuiKey_RightBracket }, {
+		KeyboardButton::ascii_key('`').get_index(), ImGuiKey_GraveAccent }, {
+		KeyboardButton::ascii_key('\'').get_index(), ImGuiKey_Apostrophe }
+	};
+	for (char i = 'a'; i <= 'z'; i++) {
+		buttons_map[KeyboardButton::ascii_key(i).get_index()] = ImGuiKey(ImGuiKey_A + i - 'a');
+	}
+	for (char i = '0'; i <= '9'; i++) {
+		buttons_map[KeyboardButton::ascii_key(i).get_index()] = ImGuiKey(ImGuiKey_0 + i - '0');
+	}
 }
 
 void Panda3DImGui::enable_file_drop()
@@ -293,7 +315,10 @@ void Panda3DImGui::on_button_down_or_up(const ButtonHandle& button, bool down)
     }
     else
     {
-        io.KeysDown[button.get_index()] = down;
+        //io.KeysDown[button.get_index()] = down;
+    	if (buttons_map.find(button.get_index()) != buttons_map.end()) {
+    		io.AddKeyEvent(ImGuiKey(buttons_map.at(button.get_index())), down);
+    	}
 
         if (button == KeyboardButton::control())
             io.KeyCtrl = down;
@@ -387,7 +412,7 @@ bool Panda3DImGui::render_imgui()
 
         auto& geom_list = geom_data_[k];
 
-        auto vertex_handle = geom_list.vdata->modify_array_handle(0);
+        PT(GeomVertexArrayDataHandle) vertex_handle = geom_list.vdata->modify_array_handle(0);
         if (vertex_handle->get_num_rows() < cmd_list->VtxBuffer.Size)
             vertex_handle->unclean_set_num_rows(cmd_list->VtxBuffer.Size);
 
@@ -427,7 +452,7 @@ bool Panda3DImGui::render_imgui()
                 1 - draw_cmd->ClipRect.y / fb_height));
 
             if (draw_cmd->TextureId)
-                state = state->add_attrib(TextureAttrib::make(static_cast<Texture*>(draw_cmd->TextureId)));
+                state = state->add_attrib(TextureAttrib::make(reinterpret_cast<Texture*>(draw_cmd->TextureId)));
 
             gn->set_geom_state(0, state);
         }
@@ -453,7 +478,7 @@ void Panda3DImGui::setup_font_texture()
     PTA_uchar ram_image = font_texture_->make_ram_image();
     std::memcpy(ram_image.p(), pixels, width * height * sizeof(decltype(*pixels)));
 
-    io.Fonts->TexID = font_texture_.p();
+    io.Fonts->TexID = reinterpret_cast<ImTextureID>(font_texture_.p());
 }
 
 NodePath Panda3DImGui::create_geomnode(const GeomVertexData* vdata)
