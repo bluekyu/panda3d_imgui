@@ -198,69 +198,46 @@ void Panda3DImGui::setup_event()
 
     // for button holder although the variable is not used.
     // button_map_ = window_->get_keyboard_map();
-	buttons_map =
-			{ { KeyboardButton::space().get_index(), ImGuiKey_Space }, {
-					KeyboardButton::tab().get_index(), ImGuiKey_Tab }, {
-					KeyboardButton::enter().get_index(), ImGuiKey_Enter }, {
-					KeyboardButton::escape().get_index(), ImGuiKey_Escape },
-					{ KeyboardButton::backspace().get_index(),
-							ImGuiKey_Backspace },
-					{ KeyboardButton::del().get_index(), ImGuiKey_Delete }, {
-							KeyboardButton::home().get_index(), ImGuiKey_Home },
-					{ KeyboardButton::end().get_index(), ImGuiKey_End }, {
-							KeyboardButton::insert().get_index(),
-							ImGuiKey_Insert }, {
-							KeyboardButton::page_up().get_index(),
-							ImGuiKey_PageUp }, {
-							KeyboardButton::page_down().get_index(),
-							ImGuiKey_PageDown }, {
-							KeyboardButton::left().get_index(),
-							ImGuiKey_LeftArrow }, {
-							KeyboardButton::right().get_index(),
-							ImGuiKey_RightArrow },
-					{ KeyboardButton::up().get_index(), ImGuiKey_UpArrow }, {
-							KeyboardButton::down().get_index(),
-							ImGuiKey_DownArrow }, {
-							KeyboardButton::shift().get_index(),
-							ImGuiKey_ModShift }, {
-							KeyboardButton::control().get_index(),
-							ImGuiKey_ModCtrl },
-					{ KeyboardButton::alt().get_index(), ImGuiKey_ModAlt }, {
-							KeyboardButton::meta().get_index(),
-							ImGuiKey_ModSuper }, {
-							KeyboardButton::f1().get_index(), ImGuiKey_F1 }, {
-							KeyboardButton::f2().get_index(), ImGuiKey_F2 }, {
-							KeyboardButton::f3().get_index(), ImGuiKey_F3 }, {
-							KeyboardButton::f4().get_index(), ImGuiKey_F4 }, {
-							KeyboardButton::f5().get_index(), ImGuiKey_F5 }, {
-							KeyboardButton::f6().get_index(), ImGuiKey_F6 }, {
-							KeyboardButton::f7().get_index(), ImGuiKey_F7 }, {
-							KeyboardButton::f8().get_index(), ImGuiKey_F8 }, {
-							KeyboardButton::f9().get_index(), ImGuiKey_F9 }, {
-							KeyboardButton::f10().get_index(), ImGuiKey_F10 }, {
-							KeyboardButton::f11().get_index(), ImGuiKey_F11 }, {
-							KeyboardButton::f12().get_index(), ImGuiKey_F12 }, {
-							KeyboardButton::ascii_key(' ').get_index(),
-							ImGuiKey_Space }, {
-							KeyboardButton::ascii_key('\t').get_index(),
-							ImGuiKey_Tab }, {
-							KeyboardButton::ascii_key('\n').get_index(),
-							ImGuiKey_Enter }, {
-							KeyboardButton::ascii_key(',').get_index(),
-							ImGuiKey_Comma }, {
-							KeyboardButton::ascii_key('.').get_index(),
-							ImGuiKey_Period }, {
-							KeyboardButton::ascii_key('/').get_index(),
-							ImGuiKey_Slash }, {
-							KeyboardButton::ascii_key(';').get_index(),
-							ImGuiKey_Semicolon }, { KeyboardButton::ascii_key(
-							'=').get_index(), ImGuiKey_Equal }, {
-							KeyboardButton::ascii_key('[').get_index(),
-							ImGuiKey_LeftBracket }, { KeyboardButton::ascii_key(
-							']').get_index(), ImGuiKey_RightBracket }, {
-							KeyboardButton::ascii_key('`').get_index(),
-							ImGuiKey_GraveAccent }, { KeyboardButton::ascii_key(
-							'\'').get_index(), ImGuiKey_Apostrophe } };
+	buttons_map ={ {
+		KeyboardButton::space().get_index(), ImGuiKey_Space }, {
+		KeyboardButton::tab().get_index(), ImGuiKey_Tab }, {
+		KeyboardButton::enter().get_index(), ImGuiKey_Enter }, {
+		KeyboardButton::escape().get_index(), ImGuiKey_Escape }, {
+		KeyboardButton::backspace().get_index(), ImGuiKey_Backspace }, {
+		KeyboardButton::del().get_index(), ImGuiKey_Delete }, {
+		KeyboardButton::home().get_index(), ImGuiKey_Home }, {
+		KeyboardButton::end().get_index(), ImGuiKey_End }, {
+		KeyboardButton::insert().get_index(), ImGuiKey_Insert }, {
+		KeyboardButton::page_up().get_index(), ImGuiKey_PageUp }, {
+		KeyboardButton::page_down().get_index(), ImGuiKey_PageDown }, {
+		KeyboardButton::left().get_index(), ImGuiKey_LeftArrow }, {
+		KeyboardButton::right().get_index(), ImGuiKey_RightArrow }, {
+		KeyboardButton::up().get_index(), ImGuiKey_UpArrow }, {
+		KeyboardButton::down().get_index(), ImGuiKey_DownArrow }, {
+		KeyboardButton::f1().get_index(), ImGuiKey_F1 }, {
+		KeyboardButton::f2().get_index(), ImGuiKey_F2 }, {
+		KeyboardButton::f3().get_index(), ImGuiKey_F3 }, {
+		KeyboardButton::f4().get_index(), ImGuiKey_F4 }, {
+		KeyboardButton::f5().get_index(), ImGuiKey_F5 }, {
+		KeyboardButton::f6().get_index(), ImGuiKey_F6 }, {
+		KeyboardButton::f7().get_index(), ImGuiKey_F7 }, {
+		KeyboardButton::f8().get_index(), ImGuiKey_F8 }, {
+		KeyboardButton::f9().get_index(), ImGuiKey_F9 }, {
+		KeyboardButton::f10().get_index(), ImGuiKey_F10 }, {
+		KeyboardButton::f11().get_index(), ImGuiKey_F11 }, {
+		KeyboardButton::f12().get_index(), ImGuiKey_F12 }, {
+		KeyboardButton::ascii_key('\t').get_index(), ImGuiKey_Tab }, {
+		KeyboardButton::ascii_key('\n').get_index(), ImGuiKey_Enter }, {
+		KeyboardButton::ascii_key(',').get_index(), ImGuiKey_Comma }, {
+		KeyboardButton::ascii_key('.').get_index(), ImGuiKey_Period }, {
+		KeyboardButton::ascii_key('/').get_index(), ImGuiKey_Slash }, {
+		KeyboardButton::ascii_key(';').get_index(), ImGuiKey_Semicolon }, {
+		KeyboardButton::ascii_key('=').get_index(), ImGuiKey_Equal }, {
+		KeyboardButton::ascii_key('[').get_index(), ImGuiKey_LeftBracket }, {
+		KeyboardButton::ascii_key(']').get_index(), ImGuiKey_RightBracket }, {
+		KeyboardButton::ascii_key('`').get_index(), ImGuiKey_GraveAccent }, {
+		KeyboardButton::ascii_key('\'').get_index(), ImGuiKey_Apostrophe }
+	};
 	for (char i = 'a'; i <= 'z'; i++) {
 		buttons_map[KeyboardButton::ascii_key(i).get_index()] = ImGuiKey(ImGuiKey_A + i - 'a');
 	}
